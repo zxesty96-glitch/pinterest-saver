@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101014">
+<title>Pinterest Saver</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101014;color:#fff;
+ font-family:Inter,Arial,sans-serif;
+ min-height:100vh;padding:24px 18px 100px
+}
+header{display:flex;align-items:center;gap:12px;margin:8px 0 38px}
+.logo{
+ width:45px;height:45px;border-radius:15px;
+ background:#e60050;display:grid;place-items:center;
+ font-size:25px;font-weight:900
+}
+.brand{font-size:19px;font-weight:800}
+.sub{font-size:12px;color:#888;margin-top:4px}
+h1{font-size:29px;line-height:1.2;margin:0 0 10px}
+.desc{color:#999;font-size:14px;line-height:1.6}
+.panel{
+ background:#19191f;border:1px solid #292932;
+ border-radius:22px;padding:19px;margin-top:25px
+}
+.label{font-size:13px;color:#bbb;margin-bottom:12px}
+.input{
+ width:100%;background:#101014;border:1px solid #34343d;
+ padding:17px 14px;border-radius:13px;color:white;
+ outline:none;font-size:14px
+}
+.input:focus{border-color:#e60050}
+button{
+ width:100%;border:0;border-radius:13px;
+ padding:16px;background:#e60050;color:white;
+ font-size:15px;font-weight:750;margin-top:13px;
+ cursor:pointer
+}
+button:active{transform:scale(.98)}
+.preview{
+ margin-top:20px;border:1px dashed #41414b;
+ border-radius:17px;min-height:170px;
+ display:grid;place-items:center;text-align:center;
+ padding:20px;color:#888;font-size:13px
+}
+.preview strong{display:block;color:#ddd;margin-bottom:8px}
+.section-title{font-size:17px;font-weight:750;margin:29px 0 13px}
+.feature{
+ display:flex;gap:13px;align-items:center;
+ background:#19191f;padding:15px;border-radius:15px;
+ margin-top:10px
+}
+.feature-icon{
+ width:42px;height:42px;border-radius:13px;
+ background:#29212a;display:grid;place-items:center;
+ font-size:20px
+}
+.feature small{display:block;color:#888;margin-top:5px}
+nav{
+ position:fixed;bottom:0;left:0;right:0;
+ background:#17171d;border-top:1px solid #292932;
+ display:flex;justify-content:space-around;
+ padding:13px 5px calc(13px + env(safe-area-inset-bottom));
+}
+nav span{font-size:12px;color:#999;text-align:center}
+nav .active{color:#ff3c78}
+.notice{font-size:11px;color:#777;line-height:1.5;margin-top:15px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">P</div>
+ <div>
+  <div class="brand">Pinterest Saver</div>
+  <div class="sub">Your visual downloader</div>
+ </div>
+</header>
+
+<main>
+ <h1>Save what<br>inspires you.</h1>
+ <p class="desc">Pinterest havolasini joylashtiring va media faylni ko‘rish uchun yuboring.</p>
+
+ <section class="panel">
+  <div class="label">PINTEREST LINK</div>
+  <input class="input" id="pinUrl"
+   type="url" placeholder="https://pin.it/..."
+   autocomplete="url">
+  <button id="previewBtn">Continue →</button>
+
+  <div class="preview" id="preview">
+   <div>
+    <strong>Preview area</strong>
+    Pinterest havolasini kiriting.
+   </div>
+  </div>
+  <p class="notice">Faqat ochiq va yuklab olishga ruxsat berilgan kontentdan foydalaning.</p>
+ </section>
+
+ <div class="section-title">Quick access</div>
+ <div class="feature">
+  <div class="feature-icon">▶</div>
+  <div><b>Video & Photos</b><small>Media preview</small></div>
+ </div>
+ <div class="feature">
+  <div class="feature-icon">◷</div>
+  <div><b>Download history</b><small>Your recent activity</small></div>
+ </div>
+</main>
+
+<nav>
+ <span class="active">⌂<br>Home</span>
+ <span>▣<br>History</span>
+ <span>♙<br>Profile</span>
+</nav>
+
+<script>
+const input=document.getElementById('pinUrl');
+const preview=document.getElementById('preview');
+document.getElementById('previewBtn').addEventListener('click',()=>{
+ const value=input.value.trim();
+ let url;
+ try{url=new URL(value)}catch{
+  preview.textContent='Iltimos, to‘g‘ri havola kiriting.';
+  return;
+ }
+ if(!['pinterest.com','www.pinterest.com','pin.it','www.pin.it'].includes(url.hostname)){
+  preview.textContent='Faqat Pinterest havolalari qabul qilinadi.';
+  return;
+ }
+ preview.innerHTML='<div><strong>Link accepted</strong>Backend ulanishi keyingi bosqichda qo‘shiladi.</div>';
+});
+</script>
+</body>
+</html>
